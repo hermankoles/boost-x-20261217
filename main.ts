@@ -27,5 +27,6 @@ for (const link of entry.posts) {
   }
 }
 const dossier = { posts: entry.posts, count: entry.posts.length };
-writeFileSync(join(here, "dossier.json"), JSON.stringify(dossier, null, 2) + "\n");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? here;
+writeFileSync(join(outDir, "dossier.json"), JSON.stringify(dossier, null, 2) + "\n");
 console.log(`wrote dossier.json with ${dossier.count} posts`);
